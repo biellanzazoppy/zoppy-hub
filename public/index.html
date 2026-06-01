@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zoppy · Integration Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-tag">Integration Hub</div>
+        <div class="logo-name">Zoppy<span>.</span></div>
+      </div>
+
+      <div class="sidebar-section-label">Provedores</div>
+      <div id="provider-list"></div>
+
+      <div class="sidebar-bottom">v1.0.0 · beta</div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main" id="main">
+      <!-- Topbar -->
+      <div class="topbar">
+        <div style="display:flex; flex-direction:column; gap:2px;">
+          <div class="topbar-title" id="topbar-title">Nuvemshop</div>
+          <div class="topbar-sub">API v2025-03</div>
+        </div>
+        <span class="badge badge-provider" id="topbar-badge">REST API</span>
+      </div>
+
+      <!-- Content -->
+      <div class="content" id="content">
+        <!-- Left panel -->
+        <div class="panel-left" id="panel-left">
+
+          <!-- Auth card -->
+          <div class="card">
+            <div class="card-label">Autenticação</div>
+            <div id="auth-fields" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+
+          <!-- Rotas -->
+          <div class="card">
+            <div class="card-label">Selecionar rota</div>
+            <div style="display:flex; flex-direction:column; gap:2px;" id="route-list"></div>
+          </div>
+
+          <!-- Filtros dinâmicos -->
+          <div class="card" id="filters-card" style="display:none;">
+            <div class="card-label">Parâmetros & filtros</div>
+            <div class="filters-grid" id="filters-grid"></div>
+          </div>
+
+          <!-- Executar -->
+          <button class="btn-run" id="btn-run" onclick="runRequest()">
+            Executar requisição ↗
+          </button>
+        </div>
+
+        <!-- Right panel -->
+        <div class="panel-right" id="panel-right">
+          <div class="empty-state" id="empty-state">
+            <div class="empty-icon">◎</div>
+            <div class="empty-text">Selecione uma rota e execute</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
