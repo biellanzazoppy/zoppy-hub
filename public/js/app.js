@@ -45,6 +45,8 @@ function selectProvider(btn) {
   currentRoute = null;
   document.getElementById('topbar-title').textContent = PROVIDERS[provider].name;
   document.getElementById('topbar-badge').textContent = PROVIDERS[provider].badge;
+  const subEl = document.getElementById('topbar-sub');
+  if (subEl) subEl.textContent = PROVIDERS[provider].version || '';
   renderAuthFields(PROVIDERS[provider].authFields || [], PROVIDERS[provider].authActions);
   renderRoutes();
   clearResponse();
